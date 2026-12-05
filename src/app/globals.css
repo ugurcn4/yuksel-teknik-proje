@@ -1,0 +1,160 @@
+/* Hallmark · theme: custom (DESIGN.md is the locked system) · genre: editorial · posture: restrained · hero: photographic, title block bottom-left · nav: sticky paper bar · footer: basalt band with credits */
+@import "tailwindcss";
+
+/* Tokens from DESIGN.md › Exports. Tailwind's default palette, fonts and type
+   scale are cleared so components can only use the project system. */
+@theme {
+  --color-*: initial;
+  --color-paper: #F1F1EE;
+  --color-paper-2: #E2E1DC;
+  --color-basalt: #202427;
+  --color-ink: #1C1F22;
+  --color-ink-2: #3D444A;
+  --color-muted: #586066;
+  --color-rule: #C4C3BD;
+  --color-border-strong: #80878C;
+  --color-accent: #2B6449;
+  --color-accent-hover: #21523B;
+  --color-on-basalt: #E9E9E5;
+  --color-on-basalt-muted: #A3AAAE;
+  --color-accent-on-dark: #7FB89A;
+
+  --text-*: initial;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.45;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-lead--line-height: 1.45;
+  --text-h3: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-h3--line-height: 1.15;
+  --text-h2: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --text-h2--line-height: 1.05;
+  --text-h1: clamp(2.75rem, 1.8rem + 4vw, 5.5rem);
+  --text-h1--line-height: 0.98;
+  --text-display: clamp(3.5rem, 2rem + 7vw, 9rem);
+  --text-display--line-height: 0.92;
+
+  --tracking-display: -0.01em;
+
+  --spacing-section: clamp(5rem, 3rem + 8vw, 10rem);
+  --spacing-gutter: clamp(1.25rem, 5vw, 5rem);
+  --spacing-grid: clamp(1rem, 2vw, 2rem);
+  --spacing-header: 4.5rem;
+  /* Desktop hero photo height: leaves room for headline, sentence and action at 1280x800. */
+  --spacing-hero: clamp(20rem, calc(100svh - 28rem), 52rem);
+
+  --container-page: 90rem;
+  --container-measure: 68ch;
+  --container-lead: 46ch;
+  --container-head-display: 14ch;
+  --container-head-1: 18ch;
+  --container-head-2: 22ch;
+  --container-head-3: 32ch;
+
+  --aspect-portrait: 4 / 5;
+  --aspect-landscape: 3 / 2;
+  --aspect-wide: 16 / 9;
+  --aspect-panorama: 21 / 9;
+
+  --radius-control: 2px;
+  --shadow-overlay: 0 12px 32px -8px rgb(28 31 34 / 0.18);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* The homepage's single orchestrated moment: photo wipe plus title fade, 700ms total. */
+  --animate-hero-reveal: hero-reveal 700ms var(--ease-out) both;
+  --animate-hero-title: hero-title 500ms var(--ease-out) 200ms both;
+
+  @keyframes hero-reveal {
+    from {
+      clip-path: inset(0 0 22% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes hero-title {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@theme inline {
+  --font-*: initial;
+  --font-display: var(--font-sofia-sans-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-sofia-sans), ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: var(--spacing-header);
+  }
+
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+    hyphens: auto;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    transition: none;
+  }
+
+  .on-basalt :focus-visible {
+    outline-color: var(--color-accent-on-dark);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

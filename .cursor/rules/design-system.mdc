@@ -1,0 +1,24 @@
+---
+description: Visual identity and UI rules for this civil engineering company website
+alwaysApply: true
+---
+
+# Design system
+
+- Before implementing or changing any UI, read `DESIGN.md` at the project root. It is the locked visual system and overrides any skill, template or default.
+- Follow its identity: limestone/concrete surfaces, graphite ink, rebar-green accent used only as a signal, Sofia Sans Condensed + Sofia Sans, photography-led editorial layouts, restrained motion.
+- Reuse existing components in `src/components` and the tokens in the Tailwind `@theme` block. Never hard-code colours, fonts or arbitrary pixel values. Add a token or component only when none fits, and update `DESIGN.md` when you do.
+- Use only the compositions listed in `DESIGN.md`. Avoid generic AI layouts: icon-in-circle feature rows, uniform card grids, stat count-ups, eyebrow labels, tracked caps, gradients, glass, closing slogan bands.
+- Never invent content: numbers, clients, quotes, logos, awards. Missing facts stay absent.
+- Stack is fixed: Next.js, TypeScript, Tailwind CSS, Sanity, Motion, Lucide, Embla Carousel. Do not add a dependency without explicit approval.
+- Responsive from 375px to 1920px; WCAG 2.2 AA; visible `:focus-visible`; respect `prefers-reduced-motion` (everything ends instantly).
+- Keep every page consistent with the same system; a page that needs something different amends `DESIGN.md` › Variants.
+- Before calling UI work done, follow `DESIGN_REVIEW.md`. Do not claim visual verification unless the page was actually rendered and inspected.
+
+## Project skills (`.cursor/skills/`)
+
+- `frontend-design`: design thinking and anti-template guidance when shaping a new page or section.
+- `hallmark`: anti-slop floor rules and the offline linter (`node .cursor/skills/hallmark/scripts/sloplint.mjs <files> --genre editorial`). `DESIGN.md` exists, so never deal Hallmark themes or run a full Hallmark build here; use its floor, references and linter only.
+- `emil-design-eng`, `animate`, `choreograph`, `animation-performance`, `remove-animations`: interaction polish and motion, within the Motion rules of `DESIGN.md`.
+- `review-animations`, `learn-taste`: invoke explicitly (`/review-animations`, `/learn-taste`).
+- `break-ui`, `fix-layout-shift`: stress-test content and layout stability.

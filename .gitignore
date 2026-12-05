@@ -1,0 +1,27 @@
+# dependencies
+/node_modules
+/.npm-cache
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# env
+.env*.local
+.env
+
+# tooling caches
+/.scaffold
+/.hallmark
+/.visual-review
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.vercel

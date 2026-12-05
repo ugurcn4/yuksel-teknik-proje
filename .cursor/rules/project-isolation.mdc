@@ -1,0 +1,11 @@
+---
+description: Keep all tooling and configuration inside this repository
+alwaysApply: true
+---
+
+# Project isolation
+
+- All skills, rules, scripts and dependencies for this project live inside this repository. Never install global npm packages, global skills, or write to `~/.cursor`, `~/.agents`, `~/.claude`, `~/.config` or other home-directory locations.
+- Do not run `npx skills add`, `npx ui-ux-pro-max-cli init`, or any installer that targets the home directory. Hallmark's `install.mjs` and `install-hook.mjs` were removed from the local copy for this reason.
+- New dev tooling is a project-local `devDependency`, added only with approval.
+- Never commit secrets or API keys; use `.env.local` (git-ignored) and Vercel environment variables.
