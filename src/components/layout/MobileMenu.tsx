@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { Menu, MessageCircle, X } from "lucide-react";
 import type { NavItem } from "./nav";
 
 type MobileMenuProps = {
@@ -12,13 +12,27 @@ type MobileMenuProps = {
   navLabel: string;
   openLabel: string;
   closeLabel: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  whatsappHref?: string | null;
+  whatsappLabel?: string;
   footer?: ReactNode;
 };
 
 const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const noopSubscribe = () => () => {};
 
-export function MobileMenu({ items, navLabel, openLabel, closeLabel, footer }: MobileMenuProps) {
+export function MobileMenu({
+  items,
+  navLabel,
+  openLabel,
+  closeLabel,
+  ctaLabel,
+  ctaHref,
+  whatsappHref,
+  whatsappLabel,
+  footer,
+}: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -122,6 +136,30 @@ export function MobileMenu({ items, navLabel, openLabel, closeLabel, footer }: M
                       </li>
                     ))}
                   </ul>
+                  {(ctaHref && ctaLabel) || (whatsappHref && whatsappLabel) ? (
+                    <div className="mt-8 flex flex-col gap-3">
+                      {ctaHref && ctaLabel && (
+                        <Link
+                          href={ctaHref}
+                          onClick={() => setOpen(false)}
+                          className="inline-flex min-h-12 items-center justify-center rounded-control bg-accent px-6 text-small font-semibold text-paper transition-colors duration-150 hover:bg-accent-hover"
+                        >
+                          {ctaLabel}
+                        </Link>
+                      )}
+                      {whatsappHref && whatsappLabel && (
+                        <a
+                          href={whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-control border border-border-strong px-6 text-small font-semibold text-ink transition-colors duration-150 hover:border-ink"
+                        >
+                          <MessageCircle aria-hidden size={18} strokeWidth={1.5} />
+                          {whatsappLabel}
+                        </a>
+                      )}
+                    </div>
+                  ) : null}
                 </nav>
                 {footer && <div className="py-8">{footer}</div>}
               </motion.div>

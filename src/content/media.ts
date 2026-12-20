@@ -12,13 +12,22 @@ import residentialCorner from "@/assets/photos/residential-corner.jpg";
 import factoryComplex from "@/assets/photos/factory-complex.jpg";
 import officeTower from "@/assets/photos/office-tower.jpg";
 import concreteFrame from "@/assets/photos/concrete-frame.jpg";
+import besyuzevler1 from "@/assets/photos/projects/besyuzevler-1.jpg";
+import besyuzevler2 from "@/assets/photos/projects/besyuzevler-2.jpg";
+import besyuzevler3 from "@/assets/photos/projects/besyuzevler-3.jpg";
+import besyuzevler4 from "@/assets/photos/projects/besyuzevler-4.jpg";
+import atakoy1 from "@/assets/photos/projects/atakoy-1.jpg";
+import atakoy2 from "@/assets/photos/projects/atakoy-2.jpg";
+import atakoy3 from "@/assets/photos/projects/atakoy-3.jpg";
+import atakoy4 from "@/assets/photos/projects/atakoy-4.jpg";
+import saltSahasi1 from "@/assets/photos/projects/salt-sahasi-1.jpg";
 
 export type Photo = {
   src: StaticImageData;
   alt: Localized;
   /** CSS object-position, used to keep the subject in frame when cropped. */
   focus?: string;
-  credit: { author: string; source: "Pexels"; url: string };
+  credit: { author: string; source: "Pexels" | "Arşiv"; url: string };
 };
 
 const pexels = (author: string, id: number, slug: string) =>
@@ -124,9 +133,100 @@ export const photos = {
     focus: "40% 50%",
     credit: pexels("Mathias Reding", 7108783, "urban-multistory-building-at-construction-site"),
   },
+  besyuzevler1: {
+    src: besyuzevler1,
+    alt: {
+      tr: "Beşyüzevler 154 kV GIS Trafo Merkezi çevre düzenlemesi, asfalt yol ve giriş yapısı",
+      en: "Besyuzevler 154 kV GIS Substation site works, asphalt road and entrance building",
+    },
+    focus: "50% 50%",
+    credit: { author: "Yüksel Teknik Proje", source: "Arşiv", url: "https://www.yukselteknikproje.com" },
+  },
+  besyuzevler2: {
+    src: besyuzevler2,
+    alt: {
+      tr: "Beşyüzevler 154 kV GIS Trafo Merkezi ana bina cephesi ve saha yolu",
+      en: "Besyuzevler 154 kV GIS Substation main building facade and site road",
+    },
+    focus: "50% 50%",
+    credit: { author: "Yüksel Teknik Proje", source: "Arşiv", url: "https://www.yukselteknikproje.com" },
+  },
+  besyuzevler3: {
+    src: besyuzevler3,
+    alt: {
+      tr: "Beşyüzevler 154 kV GIS Trafo Merkezi binası, yükleme rampası ve asfalt saha",
+      en: "Besyuzevler 154 kV GIS Substation building, loading platform and asphalt yard",
+    },
+    focus: "50% 50%",
+    credit: { author: "Yüksel Teknik Proje", source: "Arşiv", url: "https://www.yukselteknikproje.com" },
+  },
+  besyuzevler4: {
+    src: besyuzevler4,
+    alt: {
+      tr: "Beşyüzevler 154 kV GIS Trafo Merkezi iç mekan yüksek gerilim trafo ve şalt ekipmanları",
+      en: "Besyuzevler 154 kV GIS Substation indoor high-voltage transformer and switchgear",
+    },
+    focus: "50% 50%",
+    credit: { author: "Yüksel Teknik Proje", source: "Arşiv", url: "https://www.yukselteknikproje.com" },
+  },
+  atakoy1: {
+    src: atakoy1,
+    alt: {
+      tr: "Ataköy 154 kV GIS Trafo Merkezi binası ve saha yollarının havadan görünümü",
+      en: "Aerial view of Atakoy 154 kV GIS Substation building and site roads",
+    },
+    focus: "50% 50%",
+    credit: { author: "Yüksel Teknik Proje", source: "Arşiv", url: "https://www.yukselteknikproje.com" },
+  },
+  atakoy2: {
+    src: atakoy2,
+    alt: {
+      tr: "Ataköy 154 kV GIS Trafo Merkezi çatı ve dış cephe imalatlarının havadan görünümü",
+      en: "Aerial view of Atakoy 154 kV GIS Substation roof and exterior facade works",
+    },
+    focus: "50% 50%",
+    credit: { author: "Yüksel Teknik Proje", source: "Arşiv", url: "https://www.yukselteknikproje.com" },
+  },
+  atakoy3: {
+    src: atakoy3,
+    alt: {
+      tr: "Ataköy 154 kV GIS Trafo Merkezi TEİAŞ binası ve çevre düzenlemesi",
+      en: "Atakoy 154 kV GIS Substation TEIAS building and site landscaping",
+    },
+    focus: "50% 50%",
+    credit: { author: "Yüksel Teknik Proje", source: "Arşiv", url: "https://www.yukselteknikproje.com" },
+  },
+  atakoy4: {
+    src: atakoy4,
+    alt: {
+      tr: "Ataköy 1400 Nolu DM ve Scada binası bombeli alüminyum giydirme cephe ve fibercement kaplama",
+      en: "Atakoy 1400 DM and Scada building curved aluminium curtain wall and fibercement cladding",
+    },
+    focus: "50% 50%",
+    credit: { author: "Yüksel Teknik Proje", source: "Arşiv", url: "https://www.yukselteknikproje.com" },
+  },
+  saltSahasi1: {
+    src: saltSahasi1,
+    alt: {
+      tr: "Yüksek gerilim açık şalt sahası ve trafo merkezi yapılarının havadan görünümü",
+      en: "Aerial view of high-voltage open switchyard and substation structures",
+    },
+    focus: "50% 50%",
+    credit: { author: "Yüksel Teknik Proje", source: "Arşiv", url: "https://www.yukselteknikproje.com" },
+  },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
+
+export const heroVideo = {
+  src: "/media/hero-timelapse.mp4",
+  poster: "/media/hero-timelapse-poster.jpg",
+  label: {
+    tr: "Otoyol kavşağı, viyadük, baraj, tünel ve endüstriyel tesis görsellerinden oluşan sessiz tanıtım klibi",
+    en: "Silent engineering showreel featuring motorway interchange, viaduct, dam, tunnel and industrial facility",
+  } satisfies Localized,
+  credit: { author: "Pexels", source: "Pexels", url: "https://www.pexels.com/" },
+};
 
 export const constructionVideo = {
   src: "/media/construction-site.mp4",
@@ -138,7 +238,8 @@ export const constructionVideo = {
   credit: { author: "The Capturist", source: "Pexels", url: "https://www.pexels.com/video/construction-site-with-crane-and-workers-31290739/" },
 };
 
-export const mediaCredits = [
-  ...Object.values(photos).map((p) => p.credit),
-  constructionVideo.credit,
-];
+export const mediaCredits = Array.from(
+  new Map(
+    [...Object.values(photos).map((p) => p.credit), constructionVideo.credit].map((credit) => [credit.url, credit]),
+  ).values(),
+);

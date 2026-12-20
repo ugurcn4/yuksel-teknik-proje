@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
+import { pick } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
-import { mediaCredits } from "@/content/media";
+import { companyLinks, contactConfig, getWhatsAppHref } from "@/lib/site";
 import { Container } from "./Container";
 import { getNavItems } from "./nav";
 
@@ -13,16 +15,28 @@ const footerLink =
 export function SiteFooter({ locale, dict }: SiteFooterProps) {
   const items = getNavItems(dict, locale);
   const year = new Date().getFullYear();
+  const whatsappHref = getWhatsAppHref(dict.contact.whatsappPrefill);
 
   return (
     <footer className="on-basalt bg-basalt text-on-basalt">
       <Container className="grid gap-x-grid gap-y-12 py-section lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <p className="font-display text-h3 font-semibold tracking-display">{dict.brand.wordmark}</p>
-          <p className="mt-4 max-w-lead text-small text-on-basalt-muted">{dict.footer.temporary}</p>
+          <Image
+            src="/brand/logo-light.svg"
+            alt={dict.brand.wordmark}
+            width={142}
+            height={64}
+            className="h-14 w-auto"
+          />
+          <p className="mt-5 max-w-lead text-small text-on-basalt-muted">{dict.hero.lead}</p>
+          <p className="mt-4 text-small text-on-basalt-muted">
+            <a href={companyLinks.linkedinFounder} target="_blank" rel="noopener noreferrer" className={footerLink}>
+              LinkedIn
+            </a>
+          </p>
         </div>
 
-        <nav aria-labelledby="footer-nav" className="lg:col-span-2 lg:col-start-6">
+        <nav aria-labelledby="footer-nav" className="lg:col-span-3 lg:col-start-6">
           <h2 id="footer-nav" className="font-sans text-small font-semibold">
             {dict.footer.navTitle}
           </h2>
@@ -38,17 +52,43 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
         </nav>
 
         <div className="lg:col-span-4 lg:col-start-9">
-          <h2 className="font-sans text-small font-semibold">{dict.footer.creditsTitle}</h2>
-          <ul className="mt-4 grid gap-x-6 gap-y-2 text-caption text-on-basalt-muted sm:grid-cols-2">
-            {mediaCredits.map((credit) => (
-              <li key={credit.url}>
-                <a href={credit.url} rel="noopener noreferrer" target="_blank" className={footerLink}>
-                  {credit.author}
-                </a>
-                <span>, {dict.footer.creditsVia}</span>
-              </li>
-            ))}
-          </ul>
+          <h2 className="font-sans text-small font-semibold">{dict.footer.contactTitle}</h2>
+          <dl className="mt-4 space-y-3 text-small text-on-basalt-muted">
+            <div>
+              <dt className="sr-only">{dict.contact.address}</dt>
+              <dd>{contactConfig.address ? pick(contactConfig.address, locale) : dict.contact.placeholderValue}</dd>
+            </div>
+            {contactConfig.phoneDisplay && contactConfig.phoneHref ? (
+              <div>
+                <dt className="sr-only">{dict.contact.phone}</dt>
+                <dd>
+                  <a href={contactConfig.phoneHref} className={footerLink}>
+                    {contactConfig.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+            ) : null}
+            {contactConfig.email ? (
+              <div>
+                <dt className="sr-only">{dict.contact.email}</dt>
+                <dd>
+                  <a href={`mailto:${contactConfig.email}`} className={footerLink}>
+                    {contactConfig.email}
+                  </a>
+                </dd>
+              </div>
+            ) : null}
+            {whatsappHref ? (
+              <div>
+                <dt className="sr-only">{dict.contact.whatsapp}</dt>
+                <dd>
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={footerLink}>
+                    {dict.contact.whatsappCta}
+                  </a>
+                </dd>
+              </div>
+            ) : null}
+          </dl>
         </div>
       </Container>
       <Container className="border-t border-ink-2 py-6">

@@ -1,11 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
-
-function preferredLocale(request: NextRequest): Locale {
-  const header = request.headers.get("accept-language") ?? "";
-  const first = header.split(",")[0]?.trim().slice(0, 2).toLowerCase() ?? "";
-  return isLocale(first) ? first : defaultLocale;
-}
+import { defaultLocale, isLocale } from "@/i18n/config";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -13,7 +7,7 @@ export function proxy(request: NextRequest) {
   if (isLocale(segment)) return NextResponse.next();
 
   const url = request.nextUrl.clone();
-  url.pathname = `/${preferredLocale(request)}${pathname === "/" ? "" : pathname}`;
+  url.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(url);
 }
 

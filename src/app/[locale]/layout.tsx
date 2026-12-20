@@ -6,6 +6,8 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { siteUrl } from "@/lib/site";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { FloatingContactButtons } from "@/components/layout/WhatsAppButton";
+import { contactConfig, getWhatsAppHref } from "@/lib/site";
 import "../globals.css";
 
 const sofiaSans = Sofia_Sans({
@@ -55,6 +57,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {children}
         </main>
         <SiteFooter locale={locale} dict={dict} />
+        <FloatingContactButtons
+          whatsappHref={getWhatsAppHref(dict.contact.whatsappPrefill)}
+          whatsappLabel={dict.contact.whatsappCta}
+          phoneHref={contactConfig.phoneHref}
+          phoneDisplay={contactConfig.phoneDisplay}
+          phoneLabel={dict.contact.phoneCta}
+        />
       </body>
     </html>
   );

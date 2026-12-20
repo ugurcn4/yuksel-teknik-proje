@@ -14,12 +14,12 @@ export type Sector = {
 export const sectors: Sector[] = [
   {
     key: "infrastructure",
-    name: { tr: "Altyapı", en: "Infrastructure" },
+    name: { tr: "Altyapı ve enerji", en: "Infrastructure and energy" },
     work: {
-      tr: "Köprü ve viyadükler, otoyollar, tüneller, su yapıları",
-      en: "Bridges and viaducts, motorways, tunnels, water structures",
+      tr: "Yüksek gerilim trafo merkezleri, şalt sahaları, zemin iyileştirme ve saha altyapısı",
+      en: "High-voltage substations, switchyards, ground improvement and site infrastructure",
     },
-    photo: "tunnelRoad",
+    photo: "saltSahasi1",
   },
   {
     key: "residential",

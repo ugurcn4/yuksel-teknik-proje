@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import type { Locale } from "@/i18n/config";
+import { usePathname } from "next/navigation";
+import { isLocale, type Locale } from "@/i18n/config";
 import { cx } from "@/lib/cx";
 
 type LanguageSwitchProps = {
@@ -10,12 +13,25 @@ type LanguageSwitchProps = {
   className?: string;
 };
 
+function swapLocalePath(pathname: string | null, targetLocale: Locale): string {
+  if (!pathname) return `/${targetLocale}`;
+  const segments = pathname.split("/");
+  if (segments.length > 1 && isLocale(segments[1] ?? "")) {
+    segments[1] = targetLocale;
+    return segments.join("/") || `/${targetLocale}`;
+  }
+  return `/${targetLocale}${pathname.startsWith("/") ? pathname : `/${pathname}`}`;
+}
+
 export function LanguageSwitch({ locale, label, switchTo, switchToLabel, className }: LanguageSwitchProps) {
+  const pathname = usePathname();
   const other: Locale = locale === "tr" ? "en" : "tr";
+  const href = swapLocalePath(pathname, other);
+
   return (
     <nav aria-label={label} className={className}>
       <Link
-        href={`/${other}`}
+        href={href}
         hrefLang={other}
         lang={other}
         aria-label={switchToLabel}
