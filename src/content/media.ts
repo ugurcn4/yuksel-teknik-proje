@@ -219,8 +219,8 @@ export const photos = {
 export type PhotoKey = keyof typeof photos;
 
 export const heroVideo = {
-  src: "/media/hero-timelapse.mp4",
-  poster: "/media/hero-timelapse-poster.jpg",
+  src: "/media/timeline.mp4",
+  poster: "/media/timeline-poster.jpg",
   label: {
     tr: "Otoyol kavşağı, viyadük, baraj, tünel ve endüstriyel tesis görsellerinden oluşan sessiz tanıtım klibi",
     en: "Silent engineering showreel featuring motorway interchange, viaduct, dam, tunnel and industrial facility",

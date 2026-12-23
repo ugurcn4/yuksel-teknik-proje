@@ -18,7 +18,6 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = await getDictionary(locale);
-  const hero = photos.atakoy4;
 
   return {
     title: dict.meta.title,
@@ -31,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
       title: dict.meta.title,
       description: dict.meta.description,
       siteName: dict.brand.wordmark,
-      images: [{ url: hero.src.src, width: hero.src.width, height: hero.src.height, alt: hero.alt[locale] }],
+      images: [{ url: "/brand/og-logo.png", width: 1200, height: 630, alt: dict.brand.wordmark }],
     },
     robots: getRobotsMeta(),
   };

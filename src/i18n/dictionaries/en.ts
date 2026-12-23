@@ -15,11 +15,13 @@ const en: Dictionary = {
     label: "Breadcrumb",
     home: "Home",
     projects: "Projects",
+    blog: "Blog",
     about: "About",
   },
   nav: {
     label: "Main menu",
     projects: "Projects",
+    blog: "Blog",
     about: "About",
     sectors: "Expertise",
     services: "Services",

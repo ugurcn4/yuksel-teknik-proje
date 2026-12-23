@@ -13,11 +13,13 @@ const tr = {
     label: "Sayfa konumu",
     home: "Ana sayfa",
     projects: "Projelerimiz",
+    blog: "Blog",
     about: "Hakkımızda",
   },
   nav: {
     label: "Ana menü",
     projects: "Projelerimiz",
+    blog: "Blog",
     about: "Hakkımızda",
     sectors: "Uzmanlık alanları",
     services: "Hizmetler",

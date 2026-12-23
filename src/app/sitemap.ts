@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
 import { getPublishedProjects } from "@/content/projects";
+import { getPublishedBlogs } from "@/lib/blog";
 import { siteUrl } from "@/lib/site";
 
 function alternatesFor(subPath = "") {
@@ -10,10 +11,11 @@ function alternatesFor(subPath = "") {
   };
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths = [
     { path: "", priority: 1, changeFrequency: "monthly" as const },
     { path: "/projeler", priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/blog", priority: 0.85, changeFrequency: "weekly" as const },
     { path: "/hakkimizda", priority: 0.8, changeFrequency: "monthly" as const },
   ];
 
@@ -36,5 +38,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
   });
 
-  return [...staticEntries, ...projectEntries];
+  const blogs = await getPublishedBlogs();
+  const blogEntries: MetadataRoute.Sitemap = blogs.flatMap((post) => {
+    const subPath = `/blog/${post.slug}`;
+    return locales.map((locale) => ({
+      url: `${siteUrl}/${locale}${subPath}`,
+      lastModified: post.updated_at ? new Date(post.updated_at) : undefined,
+      changeFrequency: "monthly",
+      priority: 0.75,
+      alternates: alternatesFor(subPath),
+    }));
+  });
+
+  return [...staticEntries, ...projectEntries, ...blogEntries];
 }

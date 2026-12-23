@@ -29,11 +29,11 @@ export function Hero({ locale, dict }: HeroProps) {
         />
 
         <Container className="relative z-10 pt-14 pb-24 sm:pt-16 sm:pb-24 lg:py-24">
-          <div className="animate-hero-title max-w-3xl">
-            <Heading level={1} size="display" id="hero-title" className="text-on-basalt">
+          <div className="animate-hero-title max-w-2xl">
+            <Heading level={1} size="h1" id="hero-title" className="text-on-basalt">
               {dict.hero.title}
             </Heading>
-            <p className="mt-6 max-w-lead text-lead text-on-basalt">{dict.hero.lead}</p>
+            <p className="mt-4 max-w-lead text-body text-on-basalt sm:text-lead">{dict.hero.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href={`/${locale}/projeler`}>{dict.hero.primaryAction}</ButtonLink>
               <ButtonLink
