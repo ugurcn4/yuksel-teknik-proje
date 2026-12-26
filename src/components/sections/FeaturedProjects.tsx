@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Box } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { pick } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -75,6 +76,14 @@ export function FeaturedProjects({ locale, dict }: FeaturedProjectsProps) {
             );
           })}
         </ul>
+
+        <div className="mt-14 flex flex-col justify-between gap-4 border-t border-rule pt-8 sm:flex-row sm:items-center lg:mt-20">
+          <p className="max-w-measure text-body text-ink-2">{dict.projects.studioPrompt}</p>
+          <ButtonLink href={`/${locale}/projeler/tasarla`} variant="primary" className="shrink-0">
+            <Box aria-hidden size={18} />
+            {dict.projects.studioAction}
+          </ButtonLink>
+        </div>
       </Container>
     </Section>
   );

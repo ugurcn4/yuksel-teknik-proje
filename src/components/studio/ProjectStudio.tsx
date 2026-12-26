@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Box,
   Columns2,
@@ -9,7 +9,9 @@ import {
   Info,
   Layers,
   Map as MapIcon,
+  Maximize2,
   MessageCircle,
+  Minimize2,
   Plus,
   RotateCcw,
   Ruler,
@@ -65,6 +67,8 @@ export type StudioCopy = {
   themeBlueprint: string;
   themePaper: string;
   reset: string;
+  enterFullscreen: string;
+  exitFullscreen: string;
   xrayLabel: string;
   xraySolid: string;
   xrayHalf: string;
@@ -203,8 +207,60 @@ export function ProjectStudio({ locale, copy }: ProjectStudioProps) {
   const [newOpeningWall, setNewOpeningWall] = useState<WallSide>("front");
   const [newOpeningKind, setNewOpeningKind] = useState<OpeningKind>("sectional-door");
   const [isExporting, setIsExporting] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const viewportRef = useRef<StudioViewport3DHandle | null>(null);
+  const workbenchRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsFullscreen(false);
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+    };
+    const handleFsChange = () => {
+      if (!document.fullscreenElement) {
+        setIsFullscreen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("fullscreenchange", handleFsChange);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("fullscreenchange", handleFsChange);
+    };
+  }, [isFullscreen]);
+
+  const toggleFullscreen = async () => {
+    if (!isFullscreen) {
+      setIsFullscreen(true);
+      try {
+        if (workbenchRef.current?.requestFullscreen && !document.fullscreenElement) {
+          await workbenchRef.current.requestFullscreen();
+        }
+      } catch {
+        // CSS fixed full-viewport mode remains active (e.g., iOS Safari).
+      }
+    } else {
+      setIsFullscreen(false);
+      try {
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+        }
+      } catch {
+        // Ignored safely.
+      }
+    }
+  };
 
   const activeTemplate = useMemo(
     () => studioTemplates.find((t) => t.id === config.templateId) ?? studioTemplates[0],
@@ -331,7 +387,15 @@ export function ProjectStudio({ locale, copy }: ProjectStudioProps) {
       </div>
 
       {/* Main CAD Workbench Frame */}
-      <div className="overflow-hidden rounded-control border border-border-strong bg-paper shadow-overlay">
+      <div
+        ref={workbenchRef}
+        className={cx(
+          "overflow-hidden bg-paper",
+          isFullscreen
+            ? "fixed inset-0 z-50 flex h-dvh w-screen flex-col rounded-none border-0"
+            : "rounded-control border border-border-strong shadow-overlay",
+        )}
+      >
         {/* Top Toolbar */}
         <div
           className={cx(
@@ -390,6 +454,23 @@ export function ProjectStudio({ locale, copy }: ProjectStudioProps) {
                 { value: "paper", label: copy.themePaper },
               ]}
             />
+            {isFullscreen && (
+              <button
+                type="button"
+                onClick={handleDownloadSheet}
+                disabled={isExporting}
+                aria-label={copy.summary.downloadSheet}
+                className={cx(
+                  "inline-flex min-h-9 items-center gap-1.5 rounded-control border px-3 text-caption font-medium transition-colors duration-150",
+                  isDarkViewport
+                    ? "border-on-basalt-muted/35 text-on-basalt hover:border-on-basalt"
+                    : "border-border-strong text-ink hover:border-ink",
+                )}
+              >
+                <Download aria-hidden size={14} />
+                <span className="hidden md:inline">PNG</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={handleReset}
@@ -404,23 +485,50 @@ export function ProjectStudio({ locale, copy }: ProjectStudioProps) {
               <RotateCcw aria-hidden size={14} />
               <span className="hidden sm:inline">{copy.reset}</span>
             </button>
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              aria-pressed={isFullscreen}
+              aria-label={isFullscreen ? copy.exitFullscreen : copy.enterFullscreen}
+              className={cx(
+                "inline-flex min-h-9 items-center gap-1.5 rounded-control border px-3 text-caption font-semibold transition-colors duration-150",
+                isFullscreen
+                  ? "border-accent bg-accent text-paper hover:bg-accent-hover"
+                  : isDarkViewport
+                    ? "border-accent-on-dark/60 text-accent-on-dark hover:border-accent-on-dark hover:bg-accent-on-dark/10"
+                    : "border-accent text-accent hover:bg-accent/10",
+              )}
+            >
+              {isFullscreen ? <Minimize2 aria-hidden size={14} /> : <Maximize2 aria-hidden size={14} />}
+              <span className="hidden sm:inline">
+                {isFullscreen ? copy.exitFullscreen : copy.enterFullscreen}
+              </span>
+            </button>
           </div>
         </div>
 
         {/* Workspace Split: Viewport(s) + Inspector Panel */}
-        <div className="grid grid-cols-1 lg:grid-cols-12">
+        <div
+          className={cx(
+            "grid grid-cols-1 lg:grid-cols-12",
+            isFullscreen && "min-h-0 flex-1 overflow-y-auto lg:overflow-hidden",
+          )}
+        >
           {/* Viewport Area */}
-          <div className="flex flex-col lg:col-span-8">
+          <div className={cx("flex flex-col lg:col-span-8", isFullscreen && "lg:min-h-0")}>
             <div
               className={cx(
                 "relative grid flex-1",
                 viewMode === "split" ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1",
+                isFullscreen && "lg:min-h-0",
               )}
             >
               {/* 3D stays mounted at full size while in 2D mode so snapshot export stays sharp */}
               <div
                 className={cx(
-                  "h-[54svh] min-h-[22rem] lg:h-[36rem]",
+                  isFullscreen
+                    ? "h-[52dvh] min-h-[20rem] lg:h-full lg:min-h-0"
+                    : "h-[54svh] min-h-[22rem] lg:h-[36rem]",
                   viewMode === "2d" ? "pointer-events-none invisible absolute inset-0" : "relative",
                   viewMode === "split" && "border-b border-rule md:border-r md:border-b-0",
                 )}
@@ -437,7 +545,14 @@ export function ProjectStudio({ locale, copy }: ProjectStudioProps) {
               </div>
 
               {(viewMode === "2d" || viewMode === "split") && (
-                <div className="relative h-[48svh] min-h-[20rem] lg:h-[36rem]">
+                <div
+                  className={cx(
+                    "relative",
+                    isFullscreen
+                      ? "h-[48dvh] min-h-[18rem] lg:h-full lg:min-h-0"
+                      : "h-[48svh] min-h-[20rem] lg:h-[36rem]",
+                  )}
+                >
                   <BlueprintCanvas2D
                     config={config}
                     theme={theme}
@@ -488,7 +603,12 @@ export function ProjectStudio({ locale, copy }: ProjectStudioProps) {
           </div>
 
           {/* Right Inspector Panel */}
-          <aside className="flex flex-col border-t border-rule bg-paper lg:col-span-4 lg:border-t-0 lg:border-l">
+          <aside
+            className={cx(
+              "flex flex-col border-t border-rule bg-paper lg:col-span-4 lg:border-t-0 lg:border-l",
+              isFullscreen && "lg:min-h-0 lg:overflow-hidden",
+            )}
+          >
             {/* Inspector Tabs */}
             <div
               role="tablist"
@@ -525,7 +645,14 @@ export function ProjectStudio({ locale, copy }: ProjectStudioProps) {
             </div>
 
             {/* Inspector Scroll Area */}
-            <div className="flex max-h-[34rem] flex-col gap-5 overflow-y-auto p-4 lg:h-[36rem] lg:max-h-none">
+            <div
+              className={cx(
+                "flex flex-col gap-5 overflow-y-auto p-4",
+                isFullscreen
+                  ? "lg:min-h-0 lg:flex-1"
+                  : "max-h-[34rem] lg:h-[36rem] lg:max-h-none",
+              )}
+            >
               {activeTab === "dimensions" && (
                 <>
                   <StudioSectionGroup title={copy.dimensions.groupMain}>

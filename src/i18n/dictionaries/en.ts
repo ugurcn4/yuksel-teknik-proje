@@ -65,6 +65,8 @@ const en: Dictionary = {
     allLink: "View all projects",
     placeholderTag: "Sample record",
     yearPending: "Year pending",
+    studioPrompt: "If you prefer, you can also sketch your own steel structure, warehouse or housing concept in 3D.",
+    studioAction: "Design your idea in 3D",
   },
   projectsPage: {
     metaTitle: "Projects | Yüksel Teknik Proje",
@@ -113,6 +115,8 @@ const en: Dictionary = {
       themeBlueprint: "Blueprint",
       themePaper: "Paper",
       reset: "Reset",
+      enterFullscreen: "Fullscreen",
+      exitFullscreen: "Exit",
       xrayLabel: "Cladding visibility",
       xraySolid: "Solid",
       xrayHalf: "X-Ray",

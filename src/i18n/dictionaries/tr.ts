@@ -63,6 +63,8 @@ const tr = {
     allLink: "Tüm projeleri görüntüle",
     placeholderTag: "Örnek kayıt",
     yearPending: "Yıl eklenecek",
+    studioPrompt: "Dilerseniz kafanızdaki çelik yapı, depo veya konut projesini 3D olarak siz de çizip taslak oluşturabilirsiniz.",
+    studioAction: "Kafandakini 3D tasarla",
   },
   projectsPage: {
     metaTitle: "Projelerimiz | Yüksel Teknik Proje",
@@ -111,6 +113,8 @@ const tr = {
       themeBlueprint: "Blueprint",
       themePaper: "Pafta",
       reset: "Sıfırla",
+      enterFullscreen: "Tam Ekran",
+      exitFullscreen: "Çıkış",
       xrayLabel: "Cephe görünürlüğü",
       xraySolid: "Kapalı",
       xrayHalf: "Yarı Saydam",
