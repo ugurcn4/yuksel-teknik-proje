@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Info } from "lucide-react";
+import { Box, Info } from "lucide-react";
 import { isLocale, pick } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { photos } from "@/content/media";
@@ -17,6 +17,7 @@ import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { ProjectFigure } from "@/components/project/ProjectFigure";
 import { ProjectPortfolio, type PortfolioProjectItem } from "@/components/project/ProjectPortfolio";
+import { ButtonLink } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/projeler">): Promise<Metadata> {
@@ -107,6 +108,24 @@ export default async function ProjectsPage({ params }: PageProps<"/[locale]/proj
               {dict.projectsPage.lead}
             </p>
           </div>
+          <div className="on-basalt mt-8 flex flex-col justify-between gap-6 rounded-control bg-basalt p-6 text-on-basalt sm:flex-row sm:items-center lg:p-8">
+            <div className="max-w-measure">
+              <p className="text-caption font-semibold uppercase tracking-wider text-accent-on-dark">
+                {dict.projectsPage.studioCallout.eyebrow}
+              </p>
+              <h2 className="mt-1 font-display text-h3 font-semibold text-on-basalt">
+                {dict.projectsPage.studioCallout.title}
+              </h2>
+              <p className="mt-2 text-small text-on-basalt-muted">
+                {dict.projectsPage.studioCallout.body}
+              </p>
+            </div>
+            <ButtonLink href={`/${locale}/projeler/tasarla`} variant="primary" className="shrink-0">
+              <Box aria-hidden size={18} />
+              {dict.projectsPage.studioCallout.cta}
+            </ButtonLink>
+          </div>
+
           {hasPlaceholder && (
             <p className="mt-8 flex max-w-measure gap-3 bg-paper-2 p-4 text-small text-ink">
               <Info aria-hidden size={20} strokeWidth={1.5} className="mt-0.5 shrink-0 text-accent" />
